@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(tree:*)",
+      "Bash(ollama rm:*)",
+      "Bash(ollama pull:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
