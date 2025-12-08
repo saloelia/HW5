@@ -276,7 +276,7 @@ HW5/
 ```bash
 # Ollama Configuration
 OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=llama2
+OLLAMA_MODEL=tinyllama
 
 # Embedding Configuration
 EMBEDDING_MODEL=nomic-embed-text
@@ -435,7 +435,7 @@ ollama list
 - Reduce `num_facts` in config.yaml (try 10 instead of 20)
 - Reduce `num_noise_docs` (try 25 instead of 50)
 - Close other applications
-- Use a smaller model: `export OLLAMA_MODEL=llama2:7b`
+- Use tinyllama (already the default lightweight model)
 
 ### Import Errors
 
@@ -459,7 +459,7 @@ python -c "import src; print('OK')"
 
 **Solution**:
 - Reduce `num_runs` in config.yaml (try 3 instead of 5)
-- Use faster model: `ollama pull llama2:7b`
+- tinyllama is already optimized for speed
 - Enable GPU acceleration if available
 - Reduce dataset size for initial testing
 

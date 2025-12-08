@@ -4,7 +4,9 @@
       "Bash(chmod:*)",
       "Bash(tree:*)",
       "Bash(ollama rm:*)",
-      "Bash(ollama pull:*)"
+      "Bash(ollama pull:*)",
+      "Bash(source venv/bin/activate)",
+      "Bash(pytest:*)"
     ],
     "deny": [],
     "ask": []

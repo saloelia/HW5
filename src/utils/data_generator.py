@@ -137,6 +137,9 @@ class DataGenerator:
         if num_facts > 100:
             raise ValueError("num_facts must not exceed 100")
 
+        # Reset random state for deterministic generation
+        random.seed(self.seed)
+
         facts = []
         fact_types = ['capital', 'population', 'birth', 'company', 'landmark']
 
