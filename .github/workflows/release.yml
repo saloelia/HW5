@@ -19,6 +19,13 @@ jobs:
       contents: write
 
     steps:
+    - name: Free Disk Space
+      run: |
+        sudo rm -rf /usr/share/dotnet
+        sudo rm -rf /opt/ghc
+        sudo rm -rf /usr/local/share/boost
+        df -h
+
     - name: Checkout code
       uses: actions/checkout@v4
       with:
@@ -32,8 +39,8 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install build twine
+        pip install --no-cache-dir -r requirements.txt
+        pip install --no-cache-dir build twine
 
     - name: Run tests
       run: |

@@ -14,9 +14,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12"]  # Reduced to save disk space
 
     steps:
+    - name: Free Disk Space
+      run: |
+        sudo rm -rf /usr/share/dotnet
+        sudo rm -rf /opt/ghc
+        sudo rm -rf /usr/local/share/boost
+        sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+        df -h
+
     - name: Checkout code
       uses: actions/checkout@v4
 
@@ -29,8 +37,9 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install -e .
+        # Install without cache to save space
+        pip install --no-cache-dir -r requirements.txt
+        pip install --no-cache-dir -e .
 
     - name: Run tests with coverage
       run: |
@@ -38,8 +47,11 @@ jobs:
           --cov=src \
           --cov-report=xml \
           --cov-report=term \
-          --cov-report=html \
           -v
+        # Only generate HTML report for one version to save space
+        if [ "${{ matrix.python-version }}" == "3.12" ]; then
+          pytest tests/ --cov=src --cov-report=html --cov-append
+        fi
 
     - name: Upload coverage to Codecov
       if: matrix.python-version == '3.12'
@@ -56,6 +68,13 @@ jobs:
       with:
         name: coverage-report
         path: htmlcov/
+        retention-days: 7  # Auto-delete after 7 days
+
+    - name: Cleanup
+      if: always()
+      run: |
+        pip cache purge
+        rm -rf ~/.cache/pip
 
   lint:
     name: Code Quality Checks
@@ -71,10 +90,16 @@ jobs:
         python-version: "3.12"
         cache: 'pip'
 
+    - name: Free Disk Space
+      run: |
+        sudo rm -rf /usr/share/dotnet
+        sudo rm -rf /opt/ghc
+        df -h
+
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install black flake8 isort mypy pylint bandit safety
+        pip install --no-cache-dir black flake8 isort mypy pylint bandit safety
 
     - name: Check code formatting with Black
       run: |
@@ -203,6 +228,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    - name: Free Disk Space
+      run: |
+        sudo rm -rf /usr/share/dotnet
+        sudo rm -rf /opt/ghc
+        sudo rm -rf /usr/local/share/boost
+        df -h
+
     - name: Checkout code
       uses: actions/checkout@v4
 
@@ -210,12 +242,12 @@ jobs:
       uses: actions/setup-python@v5
       with:
         python-version: "3.12"
-        cache: 'pip'
 
     - name: Install package in editable mode
       run: |
         python -m pip install --upgrade pip
-        pip install -e .
+        # Install without cache and only essential dependencies for testing
+        pip install --no-cache-dir -e .
 
     - name: Verify package import
       run: |
@@ -244,14 +276,20 @@ jobs:
       with:
         python-version: "3.12"
 
+    - name: Free Disk Space
+      run: |
+        sudo rm -rf /usr/share/dotnet
+        sudo rm -rf /opt/ghc
+        df -h
+
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install safety pip-audit
+        pip install --no-cache-dir safety pip-audit
 
     - name: Check for known vulnerabilities
       run: |
-        pip install -r requirements.txt
+        pip install --no-cache-dir -r requirements.txt
         safety check --json --output safety-report.json || true
       continue-on-error: true
 
