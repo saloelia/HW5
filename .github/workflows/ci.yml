@@ -255,7 +255,7 @@ jobs:
         import src
         from src.utils.data_generator import DataGenerator
         from src.utils.evaluation import Evaluator
-        from src.config.config_loader import ConfigLoader
+        from src.config import Config
         print('✅ All core modules importable')
         "
 
