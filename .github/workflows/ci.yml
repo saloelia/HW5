@@ -186,12 +186,12 @@ jobs:
       uses: actions/setup-python@v5
       with:
         python-version: "3.12"
-        cache: 'pip'
+        # No cache needed for config validation
 
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install pyyaml python-dotenv
+        pip install --no-cache-dir pyyaml python-dotenv
 
     - name: Validate YAML configuration
       run: |
