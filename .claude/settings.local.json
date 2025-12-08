@@ -6,7 +6,10 @@
       "Bash(ollama rm:*)",
       "Bash(ollama pull:*)",
       "Bash(source venv/bin/activate)",
-      "Bash(pytest:*)"
+      "Bash(pytest:*)",
+      "Bash(python -c:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []
