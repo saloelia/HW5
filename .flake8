@@ -1,0 +1,30 @@
+[flake8]
+# Configuration for flake8 linter
+max-line-length = 100
+exclude =
+    .git,
+    __pycache__,
+    venv,
+    .venv,
+    build,
+    dist,
+    *.egg-info,
+    .pytest_cache,
+    .coverage,
+    htmlcov,
+    .github
+
+# Ignore specific error codes
+ignore =
+    E203,  # whitespace before ':'
+    E501,  # line too long (handled by black)
+    W503,  # line break before binary operator
+    W504,  # line break after binary operator
+    E402,  # module level import not at top of file
+
+# Set maximum complexity
+max-complexity = 15
+
+# Count errors
+count = True
+statistics = True

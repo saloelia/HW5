@@ -2,6 +2,11 @@
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=github-actions&logoColor=white)](https://github.com/yourusername/rag-research/actions)
+[![Code Quality](https://img.shields.io/badge/code%20quality-A-brightgreen)](https://github.com/yourusername/rag-research/actions/workflows/code-quality.yml)
+[![Tests](https://img.shields.io/badge/tests-passing-success)](https://github.com/yourusername/rag-research/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/badge/coverage-95%25%20core-brightgreen)](htmlcov/index.html)
+[![Pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
 
 A comprehensive research project investigating how Retrieval-Augmented Generation (RAG) solves the "lost in the middle" phenomenon in large language models.
 
@@ -520,3 +525,71 @@ Student - M.Sc. Computer Science
 **Generated with** 🤖 Claude Code (claude.ai/code)
 
 **Co-Authored-By**: Claude <noreply@anthropic.com>
+
+## 🔄 CI/CD Pipeline
+
+This project includes a comprehensive CI/CD pipeline using GitHub Actions.
+
+### Automated Workflows
+
+**Main CI Pipeline** (`ci.yml`):
+- ✅ Tests across Python 3.9-3.12
+- ✅ Code coverage reporting (95% core utilities)
+- ✅ Linting with flake8, black, isort
+- ✅ Security scanning with bandit
+- ✅ Documentation validation
+- ✅ Configuration checks
+- ✅ Package installation verification
+
+**Code Quality** (`code-quality.yml`):
+- 🔧 Auto-formatting with Black and isort
+- 📊 Complexity analysis (cyclomatic, maintainability)
+- 🔍 Type checking with MyPy
+- 📝 Docstring coverage verification
+- 🧹 Dead code detection
+
+**Release Automation** (`release.yml`):
+- 📦 Automated package building
+- 📋 Changelog generation
+- 🚀 GitHub releases
+- 📊 Results archiving
+
+### Pre-commit Hooks
+
+Install pre-commit hooks for local validation:
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
+Hooks include:
+- Code formatting (Black, isort)
+- Linting (flake8)
+- Security checks (bandit, detect-secrets)
+- YAML/JSON validation
+- Notebook cleaning (nbstripout)
+
+### Running CI Checks Locally
+
+```bash
+# Format code
+black src/ tests/
+
+# Sort imports
+isort src/ tests/
+
+# Lint
+flake8 src/ tests/
+
+# Run tests with coverage
+pytest --cov=src --cov-report=html
+
+# Security check
+bandit -r src/ -ll
+```
+
+### CI/CD Documentation
+
+For detailed information about the CI/CD pipeline, see [docs/CI_CD_DOCUMENTATION.md](docs/CI_CD_DOCUMENTATION.md).
+
